@@ -125,7 +125,7 @@ def format_literal(obj: object, ctx: Context, *, nest_level: int = 0) -> str:
 
 def format_decimal(obj: Decimal) -> str:
     if obj.is_nan():
-        return "nan"
+        return "-nan" if obj.is_signed() else "nan"
     if obj.is_infinite():
         return "-inf" if obj.is_signed() else "inf"
     dec_str = str(obj).lower()

@@ -11,6 +11,7 @@ def test_decimal():
         "decimal-inf": Decimal("inf"),
         "decimal-minus-inf": Decimal("-inf"),
         "decimal-nan": Decimal("nan"),
+        "decimal-minus-nan": Decimal("-nan"),
         "decimal-2e3": Decimal("2e3"),
         "decimal-2E3": Decimal("2E3"),
         "float-2E16": float("2E16"),
@@ -24,6 +25,7 @@ decimal-pi = 3.14159
 decimal-inf = inf
 decimal-minus-inf = -inf
 decimal-nan = nan
+decimal-minus-nan = -nan
 decimal-2e3 = 2e+3
 decimal-2E3 = 2e+3
 float-2E16 = 2e+16
