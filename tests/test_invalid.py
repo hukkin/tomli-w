@@ -51,7 +51,7 @@ def test_invalid_key__truthy():
 )
 def test_invalid_key__iterable_non_str(key, type_name):
     with pytest.raises(TypeError) as exc_info:
-        tomli_w.dumps({key: "v"})  # type: ignore[dict-item]
+        tomli_w.dumps({key: "v"})
     assert (
         str(exc_info.value)
         == f"Invalid mapping key '{key}' of type '{type_name}'. A string is required."
