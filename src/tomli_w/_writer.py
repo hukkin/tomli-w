@@ -169,15 +169,13 @@ def format_inline_array(obj: tuple | list, ctx: Context, nest_level: int) -> str
 
 
 def format_key_part(part: str) -> str:
-    try:
-        only_bare_key_chars = BARE_KEY_CHARS.issuperset(part)
-    except TypeError:
+    if not isinstance(part, str):
         raise TypeError(
             f"Invalid mapping key '{part}' of type '{type(part).__qualname__}'."
             " A string is required."
-        ) from None
+        )
 
-    if part and only_bare_key_chars:
+    if part and BARE_KEY_CHARS.issuperset(part):
         return part
     return format_string(part, allow_multiline=False)
 
