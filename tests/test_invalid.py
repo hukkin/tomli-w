@@ -38,3 +38,21 @@ def test_invalid_key__truthy():
         str(exc_info.value)
         == "Invalid mapping key '2' of type 'int'. A string is required."
     )
+
+
+@pytest.mark.parametrize(
+    ("key", "type_name"),
+    [
+        (("a", "b"), "tuple"),
+        ((), "tuple"),
+        (frozenset({"a"}), "frozenset"),
+        (b"abc", "bytes"),
+    ],
+)
+def test_invalid_key__iterable_non_str(key, type_name):
+    with pytest.raises(TypeError) as exc_info:
+        tomli_w.dumps({key: "v"})  # type: ignore[dict-item]
+    assert (
+        str(exc_info.value)
+        == f"Invalid mapping key '{key}' of type '{type_name}'. A string is required."
+    )
