@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from datetime import date, datetime, time
+from math import copysign, isnan
 from types import MappingProxyType
 
 TYPE_CHECKING = False
