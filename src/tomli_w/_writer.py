@@ -101,6 +101,8 @@ def gen_table_chunks(
 def format_literal(obj: object, ctx: Context, *, nest_level: int = 0) -> str:
     if isinstance(obj, bool):
         return "true" if obj else "false"
+    if isinstance(obj, float) and isnan(obj):
+        return "-nan" if copysign(1.0, obj) < 0 else "nan"
     if isinstance(obj, (int, float, date, datetime)):
         return str(obj)
     if isinstance(obj, time):
